@@ -1036,3 +1036,17 @@ html {
 #localizacao {
   scroll-margin-top: 180px;
 }
+
+/* Polish InteractiveMap spacing and button icon contrast on /workshop */
+.interactive-map-section {
+  padding: clamp(56px, 7vw, 88px) 24px !important;
+}
+.interactive-map-actions .button-dark {
+  color: #fff7ed !important;
+  text-decoration: none !important;
+}
+.interactive-map-actions .button-dark svg {
+  color: #fff7ed !important;
+  stroke: #fff7ed !important;
+  fill: none !important;
+}

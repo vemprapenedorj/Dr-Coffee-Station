@@ -106,11 +106,12 @@ export default function WorkshopPage() {
         </div>
         <div className="workshop-hero__image">
           <Image
-            src="/images/cafe coado.jpeg"
-            alt="Preparo de café coado especial durante workshop na Dr. Coffee Station"
+            src="/images/workshop-hero-capa.jpg"
+            alt="Workshop de Cafés Especiais na Dr. Coffee Station"
             width={1200}
-            height={900}
+            height={1500}
             sizes="(max-width: 850px) calc(100vw - 40px), 46vw"
+            style={{ objectPosition: "center 20%" }}
             priority
             fetchPriority="high"
           />

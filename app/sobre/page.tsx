@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AboutHeroSlideshow } from "@/components/AboutHeroSlideshow";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -67,28 +68,7 @@ export default function SobrePage() {
             experiência que existe ao redor de cada xícara.
           </p>
         </div>
-        <div className="about-hero__image">
-          <div className="about-hero__image-panel">
-            <Image
-              src="/images/sobre-cappuccinos.png"
-              alt="Dois cappuccinos preparados na Dr. Coffee Station"
-              fill
-              sizes="(max-width: 850px) calc(100vw - 40px), 52vw"
-              style={{ objectPosition: "center 48%" }}
-              priority
-              fetchPriority="high"
-            />
-          </div>
-          <div className="about-hero__image-panel">
-            <Image
-              src="/images/cardapio-cappuccino.png"
-              alt="Cappuccino cremoso servido na Dr. Coffee Station"
-              fill
-              sizes="(max-width: 850px) calc(100vw - 40px), 52vw"
-              style={{ objectPosition: "center 54%" }}
-            />
-          </div>
-        </div>
+        <AboutHeroSlideshow />
       </section>
 
       <section className="about-story">
