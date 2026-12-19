@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { JsonLd } from "@/components/StructuredData";
@@ -131,6 +132,7 @@ export default function RootLayout({
         />
         <SiteHeader />
         {children}
+        <GoogleReviews />
         <SiteFooter />
       </body>
     </html>
