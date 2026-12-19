@@ -80,16 +80,44 @@ export function WorkshopGallery() {
           type="button"
           onClick={previousSlide}
           aria-label="Exibir imagem anterior da galeria"
+          style={{ display: "grid", placeItems: "center", padding: 0 }}
         >
-          <span aria-hidden="true">←</span>
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ display: "block" }}
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
         </button>
         <button
           className="workshop-gallery-btn workshop-gallery-btn--next"
           type="button"
           onClick={nextSlide}
           aria-label="Exibir próxima imagem da galeria"
+          style={{ display: "grid", placeItems: "center", padding: 0 }}
         >
-          <span aria-hidden="true">→</span>
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ display: "block" }}
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
         </button>
 
         <div className="workshop-gallery-dots">

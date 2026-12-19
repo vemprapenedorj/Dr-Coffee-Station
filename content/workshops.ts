@@ -184,13 +184,6 @@ export const workshopGallery: WorkshopGalleryItem[] = [
     objectPosition: "center 88%",
   },
   {
-    src: "/images/workshop-05-blur.jpeg",
-    alt: "Experiência sensorial com os participantes do workshop",
-    title: "Vivência Sensorial",
-    caption: "Degustação, conversa e descobertas em torno de boas xícaras.",
-    objectPosition: "center 88%",
-  },
-  {
     src: "/images/Workshop (1).jpeg",
     alt: "Participantes durante encontro prático de café especial",
     title: "Oficina na Prática",
@@ -202,6 +195,27 @@ export const workshopGallery: WorkshopGalleryItem[] = [
     title: "Cultura do Café",
     caption: "Aprendizado leve e próximo em cada turma.",
     objectPosition: "center 15%",
+  },
+  {
+    src: "/images/workshop-certificado-01.jpg",
+    alt: "Turma celebrando com certificados em frente à Dr. Coffee Station",
+    title: "Certificação na Estação",
+    caption: "Mais uma turma concluindo a jornada no café especial.",
+    objectPosition: "center 30%",
+  },
+  {
+    src: "/images/workshop-certificado-02.jpg",
+    alt: "Participantes reunidos com seus certificados do workshop Dr. Coffee",
+    title: "Turma Formada",
+    caption: "Conhecimento compartilhado, prática e boas memórias.",
+    objectPosition: "center 30%",
+  },
+  {
+    src: "/images/workshop-certificado-03.jpg",
+    alt: "Alunos com certificados em frente à cafeteria Dr. Coffee",
+    title: "Conquista & Experiência",
+    caption: "Cada encontro termina com novas técnicas e muitas histórias.",
+    objectPosition: "center 25%",
   },
 ];
 
