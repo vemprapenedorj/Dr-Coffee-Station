@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     "codex-preview": "development",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/images/marca-xicara-transparente.png",
+    shortcut: "/images/marca-xicara-transparente.png",
   },
 };
 
@@ -91,15 +91,42 @@ export default function RootLayout({
             logo: `${siteConfig.url}/images/marca-logo-transparente.png`,
             menu: `${siteConfig.url}/cardapio`,
             telephone: siteConfig.whatsapp.phone,
+            priceRange: "$$",
             hasMap: siteConfig.mapsUrl,
             sameAs: [siteConfig.instagram.url, siteConfig.mapsUrl],
             address: {
               "@type": "PostalAddress",
-              streetAddress: siteConfig.address.street,
+              streetAddress: `${siteConfig.address.street} — ${siteConfig.address.neighborhood}`,
               addressLocality: siteConfig.address.city,
               addressRegion: siteConfig.address.region,
+              postalCode: siteConfig.address.postalCode,
               addressCountry: "BR",
             },
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: -22.4820086,
+              longitude: -44.4671952,
+            },
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                ],
+                opens: "09:00",
+                closes: "18:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: "Saturday",
+                opens: "09:00",
+                closes: "13:00",
+              },
+            ],
           }}
         />
         <SiteHeader />

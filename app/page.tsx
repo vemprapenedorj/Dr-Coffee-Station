@@ -304,6 +304,11 @@ export default function Home() {
             {siteConfig.address.neighborhood} — {siteConfig.address.city},{" "}
             {siteConfig.address.region}
           </address>
+          {siteConfig.openingHours && (
+            <p style={{ margin: "12px 0 0", fontSize: "15px", color: "var(--coffee)", fontWeight: 500 }}>
+              {siteConfig.openingHours}
+            </p>
+          )}
           <p>Explore o mapa ao lado ou abra a localização oficial no Google Maps para traçar sua rota até a cafeteria.</p>
           <a className="button button-dark" href={siteConfig.mapsUrl} target="_blank" rel="noreferrer">
             Abrir no Google Maps

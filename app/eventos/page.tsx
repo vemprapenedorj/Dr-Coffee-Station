@@ -1,13 +1,63 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/StructuredData";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Eventos com Estação de Café",
+  title: "Estação de Café para Eventos e Casamentos em Resende e Sul Fluminense",
   description:
-    "Leve a estação móvel de café especial da Dr. Coffee Station para eventos, casamentos, feiras e encontros corporativos em Resende e região.",
+    "Leve a estação móvel de café especial com barista da Dr. Coffee Station para casamentos, eventos corporativos e feiras em Resende, Penedo, Itatiaia, Porto Real, Barra Mansa e Volta Redonda.",
   alternates: { canonical: "/eventos" },
+};
+
+const eventosJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Estação Móvel de Café Especial para Eventos",
+      provider: {
+        "@type": "CafeOrCoffeeShop",
+        name: siteConfig.name,
+        url: siteConfig.url,
+        telephone: siteConfig.whatsapp.phone,
+      },
+      areaServed: [
+        "Resende",
+        "Penedo",
+        "Itatiaia",
+        "Porto Real",
+        "Barra Mansa",
+        "Volta Redonda",
+      ],
+      serviceType:
+        "Coffee Bar e Barista para Casamentos, Eventos Corporativos e Feiras",
+      description:
+        "Estrutura móvel completa com barista profissional, grãos especiais selecionados e bebidas quentes e geladas preparadas na hora.",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "A Dr. Coffee Station oferece estação de café para casamentos e eventos?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sim. Levamos nossa estação móvel completa com barista profissional, grãos especiais e bebidas quentes e geladas para casamentos, eventos corporativos, inaugurações e feiras em Resende, Penedo, Itatiaia, Porto Real, Barra Mansa e Volta Redonda.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Como solicitar orçamento para levar a estação de café ao meu evento?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Basta falar diretamente pelo WhatsApp (21) 96475-5168 informando data, cidade e número estimado de convidados.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 const eventWhatsAppUrl = `${siteConfig.whatsapp.url}&text=${encodeURIComponent(
@@ -72,6 +122,7 @@ const eventGallery = [
 export default function EventosPage() {
   return (
     <main className="about-page" id="conteudo">
+      <JsonLd data={eventosJsonLd} />
       <section className="about-hero">
         <div className="about-hero__copy">
           <p className="eyebrow">EVENTOS COM A ESTAÇÃO DE CAFÉ</p>
