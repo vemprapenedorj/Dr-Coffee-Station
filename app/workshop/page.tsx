@@ -7,6 +7,7 @@ import { siteConfig } from "@/content/site";
 import {
   buildWhatsAppWorkshopUrl,
   featuredWorkshop,
+  getWorkshopDisplayStatus,
   pastWorkshops,
   upcomingWorkshops,
   workshopIntro,
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${siteConfig.url}/images/home/dr-coffee-hero.png`,
+        url: `${siteConfig.url}/images/home-hero.png`,
         width: 1536,
         height: 1024,
         alt: "Workshops na Dr. Coffee Station",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     title: "Workshops e eventos de café especial em Resende",
     description:
       "Aprenda, deguste e vivencie a cultura do café especial na Dr. Coffee Station.",
-    images: ["/images/home/dr-coffee-hero.png"],
+    images: ["/images/home-hero.png"],
   },
 };
 
@@ -105,8 +106,8 @@ export default function WorkshopPage() {
         </div>
         <div className="workshop-hero__image">
           <Image
-            src="/images/home/dr-coffee-hero.png"
-            alt="Preparo de café especial durante workshop na Dr. Coffee Station"
+            src="/images/cafe coado.jpeg"
+            alt="Preparo de café coado especial durante workshop na Dr. Coffee Station"
             width={1200}
             height={900}
             sizes="(max-width: 850px) calc(100vw - 40px), 46vw"
@@ -198,44 +199,53 @@ export default function WorkshopPage() {
         </div>
 
         <div className="workshop-cards-grid">
-          {upcomingWorkshops.map((item) => (
-            <article key={item.id} className="workshop-card">
-              <div className="workshop-card__image">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  width={600}
-                  height={400}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <span className={`status-badge status-badge--${item.statusType}`}>
-                  {item.status}
-                </span>
-              </div>
-              <div className="workshop-card__body">
-                <h3>{item.title}</h3>
-                <p className="workshop-card__tagline">{item.tagline}</p>
-
-                <div className="workshop-card__meta">
-                  <p>📅 <strong>{item.date}</strong></p>
-                  <p>⏰ {item.time}</p>
-                  <p>📍 {item.location}</p>
-                  <p>👥 {item.spots}</p>
-                  <p className="workshop-card__price">💳 {item.price}</p>
+          {upcomingWorkshops.map((item) => {
+            const displayStatus = getWorkshopDisplayStatus(item);
+            return (
+              <article key={item.id} className="workshop-card">
+                <div className="workshop-card__image">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={600}
+                    height={400}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <span className={`status-badge status-badge--${displayStatus.type}`}>
+                    {displayStatus.isPast ? `✓ ${displayStatus.label}` : displayStatus.label}
+                  </span>
                 </div>
+                <div className="workshop-card__body">
+                  <h3>{item.title}</h3>
+                  <p className="workshop-card__tagline">{item.tagline}</p>
 
-                <a
-                  className="button button-whatsapp button-sm button-full"
-                  href={buildWhatsAppWorkshopUrl(item.whatsappMessage)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <SocialIcon name="whatsapp" />
-                  Inscrever-se pelo WhatsApp
-                </a>
-              </div>
-            </article>
-          ))}
+                  <div className="workshop-card__meta">
+                    <p>📅 <strong>{item.date}</strong></p>
+                    <p>⏰ {item.time}</p>
+                    <p>📍 {item.location}</p>
+                    <p>👥 {displayStatus.isPast ? "Turma encerrada" : item.spots}</p>
+                    <p className="workshop-card__price">
+                      💳 {displayStatus.isPast ? "Edição finalizada" : item.price}
+                    </p>
+                  </div>
+
+                  <a
+                    className={`button ${displayStatus.isPast ? "button-outline" : "button-whatsapp"} button-sm button-full`}
+                    href={buildWhatsAppWorkshopUrl(
+                      displayStatus.isPast
+                        ? `Olá! Gostaria de ser avisado(a) quando abrir nova turma do workshop "${item.title}".`
+                        : item.whatsappMessage,
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {!displayStatus.isPast && <SocialIcon name="whatsapp" />}
+                    {displayStatus.isPast ? "Avisar sobre próxima turma" : "Inscrever-se pelo WhatsApp"}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

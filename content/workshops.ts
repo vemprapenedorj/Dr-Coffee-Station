@@ -24,39 +24,40 @@ export interface WorkshopGalleryItem {
   alt: string;
   title: string;
   caption: string;
+  objectPosition?: string;
 }
 
 export const workshopIntro = {
   eyebrow: "WORKSHOPS & ENCONTROS NA DR. COFFEE",
   title: "Aprenda, deguste e vivencie a cultura do café especial.",
   description:
-    "A Dr. Coffee Station é um espaço de encontro para quem deseja ir além da xícara. Promovemos workshops práticos, degustações guiadas, palestras e experiências sensoriais sobre grãos, métodos de extração, cupping e harmonizações em Resende.",
+    "A Dr. Coffee Station é um espaço de encontro para quem deseja ir além da xícara. Promovemos workshops práticos, degustações guiadas e experiências sensoriais em Resende.",
   highlightBadge: "Ambiente reservado no Alpha Center",
 };
 
 export const featuredWorkshop: WorkshopItem = {
-  id: "degustacao-cafes-especiais",
-  title: "Degustação Guia & Cupping de Cafés Especiais",
-  tagline: "Desenvolva seu paladar e descubra notas aromáticas, acidez e corpo de grãos selecionados.",
-  status: "Inscrições abertas",
-  statusType: "open",
-  date: "Sábado, 24 de Agosto de 2026",
-  isoDate: "2026-08-24T15:00:00-03:00",
-  time: "15:00 às 17:30",
+  id: "workshop-17-de-janeiro",
+  title: "Workshop Dr. Coffee Station — Edição 17 de Janeiro",
+  tagline: "Uma experiência prática e sensorial no universo do café especial em Resende.",
+  status: "Próximo workshop",
+  statusType: "featured",
+  date: "17 de Janeiro de 2027",
+  isoDate: "2027-01-17T15:00:00-03:00",
+  time: "Horário a confirmar",
   location: "Dr. Coffee Station — Alpha Center, Resende/RJ",
-  spots: "Apenas 10 vagas disponíveis",
-  price: "R$ 85,00 por pessoa (inclui material e degustação)",
+  spots: "Vagas limitadas",
+  price: "Consulte valores pelo WhatsApp",
   description:
-    "Uma experiência imersiva conduzida por nossos especialistas. Você irá comparar grãos de diferentes regiões produtoras do Brasil, aprender a identificar aromas com a roda de sabores do café e testar extrações nos métodos V60, Chemex e Prensa Francesa, acompanhados de harmonização com nossos doces artesanais.",
+    "Nosso próximo encontro já está confirmado para o dia 17 de janeiro. Em breve atualizaremos aqui todos os detalhes da proposta, programação completa e valores. Clique no botão abaixo para falar diretamente pelo WhatsApp e receber informações antecipadas.",
   highlights: [
-    "Análise sensorial prática e cupping de 4 micro-lotes de café",
-    "Comparativo de métodos filtrados ao vivo",
-    "Harmonização especial com itens do nosso cardápio",
-    "Material de apoio e certificado simbólico de participação",
+    "Proposta prática conduzida pela equipe Dr. Coffee Station",
+    "Local: Alpha Center, Resende/RJ",
+    "Valores e condições de inscrição sob consulta via WhatsApp",
+    "Vagas limitadas para melhor acompanhamento durante o encontro",
   ],
-  image: "/images/home/dr-coffee-hero.png",
-  imageAlt: "Preparo artesanal de café especial na Dr. Coffee Station",
-  whatsappMessage: "Olá! Gostaria de reservar minha vaga no Workshop de Degustação Guia no dia 24/08.",
+  image: "/images/workshop-01.jpeg",
+  imageAlt: "Workshop de café especial na Dr. Coffee Station",
+  whatsappMessage: "Olá! Gostaria de informações sobre o workshop do dia 17 de janeiro (local, proposta e valores).",
 };
 
 export const upcomingWorkshops: WorkshopItem[] = [
@@ -79,7 +80,7 @@ export const upcomingWorkshops: WorkshopItem[] = [
       "Como escolher e armazenar grãos especiais em casa",
       "Dicas de moagem e moedores manuais vs elétricos",
     ],
-    image: "/images/cardapio/dr-coffee-cappuccino-real.png",
+    image: "/images/cardapio-cappuccino.png",
     imageAlt: "Barista preparando café na Dr. Coffee Station",
     whatsappMessage: "Olá! Gostaria de informações sobre o workshop Barista Caseiro do dia 12/09.",
   },
@@ -102,7 +103,7 @@ export const upcomingWorkshops: WorkshopItem[] = [
       "Explicação técnica de contrastes de sabor",
       "Lanche da tarde exclusivo em ambiente aconchegante",
     ],
-    image: "/images/cardapio/dr-coffee-breakfast.jpg",
+    image: "/images/cardapio-cafe-da-manha.jpg",
     imageAlt: "Torta e café servidos na mesa da Dr. Coffee Station",
     whatsappMessage: "Olá! Quero me inscrever na Harmonização de Doces e Cafés no dia 26/09.",
   },
@@ -124,14 +125,14 @@ export const pastWorkshops: WorkshopItem[] = [
     description:
       "Encontro focado em apresentar os principais métodos de extração (V60, Prensa Francesa e Hario Drip) para entusiastas iniciantes.",
     highlights: ["Degustação comparativa", "Apostila digital de métodos"],
-    image: "/images/cardapio/dr-coffee-iced-real.png",
+    image: "/images/cardapio-gelado.png",
     imageAlt: "Turma praticando métodos filtrados na Dr. Coffee Station",
     whatsappMessage: "Olá! Gostaria de saber quando haverá nova edição do workshop Introdução aos Filtrados.",
   },
   {
-    id: "cremosidade-do-cappuccino-e-latte-art",
-    title: "Latte Art & Cremosidade do Cappuccino",
-    tagline: "Técnica de vaporização de leite e introdução a artes no café.",
+    id: "cremosidade-do-cappuccino",
+    title: "Vaporização & Cremosidade do Cappuccino",
+    tagline: "Técnica de vaporização de leite e preparo de bebidas cremosas.",
     status: "Realizado",
     statusType: "completed",
     date: "28 de Junho de 2026",
@@ -141,11 +142,11 @@ export const pastWorkshops: WorkshopItem[] = [
     spots: "Turma lotada",
     price: "Concluído",
     description:
-      "Workshop prático no balcão da cafeteria com foco na textura perfeita da microespuma de leite e desenhos clássicos de coração e tulipas.",
+      "Workshop prático no balcão da cafeteria com foco na textura perfeita da microespuma de leite e preparo equilibrado do cappuccino.",
     highlights: ["Prática individual no steamer", "Degustação de recepção"],
-    image: "/images/institucional/dr-coffee-cappuccinos.png",
+    image: "/images/sobre-cappuccinos.png",
     imageAlt: "Cappuccino cremoso preparado durante o workshop",
-    whatsappMessage: "Olá! Gostaria de entrar na fila de espera para o próximo workshop de Latte Art.",
+    whatsappMessage: "Olá! Gostaria de entrar na fila de espera para o próximo workshop de Cappuccino e Vaporização.",
   },
   {
     id: "sensorial-e-aromas-do-cafe",
@@ -162,7 +163,7 @@ export const pastWorkshops: WorkshopItem[] = [
     description:
       "Exercícios práticos de percepção aromática (frutados, florais, achocolatados e amadeirados) seguidos de cupping cego de grãos brasileiros.",
     highlights: ["Uso do kit sensorial", "Cupping cego interativo"],
-    image: "/images/cardapio/dr-coffee-sandwich.png",
+    image: "/images/cardapio-sanduiche.png",
     imageAlt: "Participantes analisando aromas de cafés especiais",
     whatsappMessage: "Olá! Gostaria de receber aviso sobre o próximo Encontro Sensorial.",
   },
@@ -170,42 +171,55 @@ export const pastWorkshops: WorkshopItem[] = [
 
 export const workshopGallery: WorkshopGalleryItem[] = [
   {
-    src: "/images/institucional/dr-coffee-cappuccinos.png",
-    alt: "Vaporização e preparo de cappuccinos na Dr. Coffee Station",
-    title: "Preparo & Técnica",
-    caption: "Cremosidade e atenção aos detalhes durante as oficinas no balcão.",
+    src: "/images/workshop-02.jpeg",
+    alt: "Turma e apresentação durante workshop na Dr. Coffee Station",
+    title: "Encontro & Prática",
+    caption: "Momentos reais dos nossos workshops presenciais no Alpha Center.",
   },
   {
-    src: "/images/home/dr-coffee-hero.png",
-    alt: "Extração de café especial no suporte de filtro",
-    title: "Métodos Filtrados",
-    caption: "Demonstração prática de moagem e tempo de extração.",
+    src: "/images/workshop-04-blur.jpeg",
+    alt: "Demonstração técnica de café especial no workshop",
+    title: "Técnica & Conhecimento",
+    caption: "Aprendizado prático conduzido de perto pela nossa equipe.",
+    objectPosition: "center 88%",
   },
   {
-    src: "/images/institucional/dr-coffee-facade.png",
-    alt: "Ambiente aconchegante da cafeteria Dr. Coffee Station",
-    title: "Nosso Espaço",
-    caption: "Estrutura confortável no Alpha Center para receber grupos e encontros.",
+    src: "/images/workshop-05-blur.jpeg",
+    alt: "Experiência sensorial com os participantes do workshop",
+    title: "Vivência Sensorial",
+    caption: "Degustação, conversa e descobertas em torno de boas xícaras.",
+    objectPosition: "center 88%",
   },
   {
-    src: "/images/cardapio/dr-coffee-toast.jpg",
-    alt: "Toast artesanal servido para harmonização nos encontros",
-    title: "Harmonização de Sabores",
-    caption: "Acompanhamentos artesanais selecionados para valorizar a bebida.",
+    src: "/images/Workshop (1).jpeg",
+    alt: "Participantes durante encontro prático de café especial",
+    title: "Oficina na Prática",
+    caption: "Troca de experiências e preparo guiado na Dr. Coffee Station.",
   },
   {
-    src: "/images/cardapio/dr-coffee-iced-real.png",
-    alt: "Bebida gelada preparada na cafeteria",
-    title: "Receitas Geladas",
-    caption: "Preparo de drinks e cafés refrescantes para dias quentes.",
-  },
-  {
-    src: "/images/cardapio/dr-coffee-breakfast.jpg",
-    alt: "Mesa posta com cafés e doces durante o workshop",
-    title: "Momentos Compartilhados",
-    caption: "Troca de conhecimentos e conversas ao redor do café.",
+    src: "/images/Workshop (2).jpeg",
+    alt: "Momentos do workshop de cafés especiais em Resende",
+    title: "Cultura do Café",
+    caption: "Aprendizado leve e próximo em cada turma.",
+    objectPosition: "center 15%",
   },
 ];
+
+export function isWorkshopPast(isoDate: string): boolean {
+  return new Date(isoDate).getTime() < Date.now();
+}
+
+export function getWorkshopDisplayStatus(item: WorkshopItem): {
+  label: string;
+  type: "featured" | "open" | "completed";
+  isPast: boolean;
+} {
+  const isPast = item.statusType === "completed" || isWorkshopPast(item.isoDate);
+  if (isPast) {
+    return { label: "Finalizado", type: "completed", isPast: true };
+  }
+  return { label: item.status, type: item.statusType, isPast: false };
+}
 
 export function buildWhatsAppWorkshopUrl(message: string): string {
   return `${siteConfig.whatsapp.url}&text=${encodeURIComponent(message)}`;

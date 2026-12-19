@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { workshopGallery } from "@/content/workshops";
 
 export function WorkshopGallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const previousSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? workshopGallery.length - 1 : prev - 1));
@@ -15,12 +18,36 @@ export function WorkshopGallery() {
     setCurrentIndex((prev) => (prev === workshopGallery.length - 1 ? 0 : prev + 1));
   };
 
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isPaused) return;
+    const timer = window.setInterval(() => {
+      setCurrentIndex((prev) => (prev === workshopGallery.length - 1 ? 0 : prev + 1));
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isVisible, isPaused, currentIndex]);
+
   const currentItem = workshopGallery[currentIndex];
 
   return (
     <section
+      ref={sectionRef}
       className="workshop-gallery-section"
       aria-label="Galeria de fotos dos workshops e encontros"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
     >
       <div className="workshop-gallery-heading">
         <p className="eyebrow">REGISTROS DOS ENCONTROS</p>
@@ -38,6 +65,7 @@ export function WorkshopGallery() {
                 fill
                 sizes="(max-width: 850px) 100vw, 75vw"
                 className="workshop-gallery-image"
+                style={{ objectPosition: currentItem.objectPosition ?? "center" }}
               />
             </div>
             <figcaption className="workshop-gallery-caption">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { siteConfig } from "@/content/site";
 import CardapioBook from "./CardapioBook";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       "Conheça cafés especiais, bebidas geladas, sanduíches, doces e acompanhamentos.",
     images: [
       {
-        url: "/images/cardapio/dr-coffee-menu-cover.png",
+        url: "/images/cardapio-capa.png",
         width: 1080,
         height: 1080,
         alt: "Cardápio digital da Dr. Coffee Station",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Cardápio da Dr. Coffee Station",
     description:
       "Cafés especiais, bebidas geladas, sanduíches, doces e acompanhamentos.",
-    images: ["/images/cardapio/dr-coffee-menu-cover.png"],
+    images: ["/images/cardapio-capa.png"],
   },
 };
 
@@ -58,7 +58,7 @@ export default function CardapioPage() {
             ❧
           </span>
           <Image
-            src="/images/home/dr-coffee-hero.png"
+            src="/images/home-hero.png"
             alt="Café especial preparado na Dr. Coffee Station"
             width={1000}
             height={1000}

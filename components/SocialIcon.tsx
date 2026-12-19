@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 type SocialIconProps = {
   name: "instagram" | "whatsapp" | "location";
@@ -8,7 +8,7 @@ export function SocialIcon({ name }: SocialIconProps) {
   if (name === "instagram") {
     return (
       <Image
-        src="/images/instagram-icon.jpg"
+        src="/images/icone-instagram.jpg"
         alt="Instagram"
         width={32}
         height={32}
@@ -21,7 +21,7 @@ export function SocialIcon({ name }: SocialIconProps) {
   if (name === "whatsapp") {
     return (
       <Image
-        src="/images/whatsapp-icon.jpg"
+        src="/images/icone-whatsapp.jpg"
         alt="WhatsApp"
         width={32}
         height={32}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { blogArticles, blogCategories } from "@/content/blog";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Conteúdos sobre café especial, métodos de preparo, gastronomia e experiências em Resende.",
     images: [
       {
-        url: "/images/home/dr-coffee-hero.png",
+        url: "/images/home-hero.png",
         width: 1536,
         height: 1024,
         alt: "Café especial na Dr. Coffee Station",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Blog da Dr. Coffee Station",
     description:
       "Conteúdos sobre café especial, métodos de preparo e gastronomia em Resende.",
-    images: ["/images/home/dr-coffee-hero.png"],
+    images: ["/images/home-hero.png"],
   },
 };
 

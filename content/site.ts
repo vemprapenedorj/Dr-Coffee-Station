@@ -32,10 +32,11 @@ export const siteConfig = {
 
 export const primaryNavigation = [
   { href: "/", label: "Início" },
-  { href: "/sobre", label: "Sobre" },
+  { href: "/sobre", label: "Nossa História" },
   { href: "/cardapio", label: "Cardápio" },
-  { href: "/workshop", label: "Workshop" },
-  { href: "/blog", label: "Blog" },
+  { href: "/workshop", label: "Workshops" },
+  { href: "/eventos", label: "Eventos" },
+  { href: "/#localizacao", label: "Localização" },
 ] as const;
 
 export const utilityNavigation = [

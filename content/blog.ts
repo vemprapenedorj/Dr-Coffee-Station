@@ -1,4 +1,4 @@
-export const blogCategories = [
+﻿export const blogCategories = [
   "Café Especial",
   "Métodos de Preparo",
   "Novidades",
@@ -39,8 +39,8 @@ export const blogArticles: BlogArticle[] = [
     category: "Café Especial",
     publishedAt: "2026-07-23",
     readingTime: "4 min de leitura",
-    image: "/images/home/dr-coffee-hero.png",
-    imageAlt: "Cappuccino com latte art preparado em Resende",
+    image: "/images/home-hero.png",
+    imageAlt: "Cappuccino artesanal preparado em Resende",
     featured: true,
     sections: [
       {
@@ -82,7 +82,7 @@ export const blogArticles: BlogArticle[] = [
     category: "Café Especial",
     publishedAt: "2026-07-23",
     readingTime: "4 min de leitura",
-    image: "/images/cardapio/dr-coffee-cappuccino-real.png",
+    image: "/images/cardapio-cappuccino.png",
     imageAlt: "Cappuccino cremoso preparado na Dr. Coffee Station",
     sections: [
       {
@@ -124,7 +124,7 @@ export const blogArticles: BlogArticle[] = [
     category: "Experiências",
     publishedAt: "2026-07-23",
     readingTime: "5 min de leitura",
-    image: "/images/cardapio/dr-coffee-breakfast.jpg",
+    image: "/images/cardapio-cafe-da-manha.jpg",
     imageAlt: "Mesa de café da manhã com café e acompanhamentos",
     sections: [
       {

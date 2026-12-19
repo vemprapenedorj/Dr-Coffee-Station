@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       "Conheça a proposta da Dr. Coffee Station: café especial, acolhimento e boas pausas no Alpha Center, em Resende.",
     images: [
       {
-        url: "/images/institucional/dr-coffee-cappuccinos.png",
+        url: "/images/sobre-cappuccinos.png",
         width: 1774,
         height: 887,
         alt: "Cappuccinos preparados na Dr. Coffee Station",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Sobre a Dr. Coffee Station",
     description:
       "Café especial, acolhimento e boas pausas no Alpha Center, em Resende.",
-    images: ["/images/institucional/dr-coffee-cappuccinos.png"],
+    images: ["/images/sobre-cappuccinos.png"],
   },
 };
 
@@ -70,7 +70,7 @@ export default function SobrePage() {
         <div className="about-hero__image">
           <div className="about-hero__image-panel">
             <Image
-              src="/images/institucional/dr-coffee-cappuccinos.png"
+              src="/images/sobre-cappuccinos.png"
               alt="Dois cappuccinos preparados na Dr. Coffee Station"
               fill
               sizes="(max-width: 850px) calc(100vw - 40px), 52vw"
@@ -81,7 +81,7 @@ export default function SobrePage() {
           </div>
           <div className="about-hero__image-panel">
             <Image
-              src="/images/cardapio/dr-coffee-cappuccino-real.png"
+              src="/images/cardapio-cappuccino.png"
               alt="Cappuccino cremoso servido na Dr. Coffee Station"
               fill
               sizes="(max-width: 850px) calc(100vw - 40px), 52vw"
@@ -93,37 +93,34 @@ export default function SobrePage() {
 
       <section className="about-story">
         <div className="about-story__heading">
-          <p className="eyebrow">NOSSA ESSÊNCIA</p>
-          <h2>Café, pausa e encontro.</h2>
+          <p className="eyebrow">NOSSA HISTÓRIA</p>
+          <h2>Do sonho em família ao café especial em Resende.</h2>
         </div>
         <div className="about-story__copy">
           <p>
-            Mais do que escolher uma bebida, visitar uma cafeteria também é
-            escolher como viver aquele momento. Pode ser o café da manhã em
-            Resende, uma conversa tranquila, um intervalo no meio do dia ou a
-            vontade de provar algo novo.
+            A Dr. Coffee Station nasceu em família, de uma vontade simples: trazer
+            para Resende uma experiência de café especial que a região ainda não
+            conhecia.
           </p>
           <p>
-            Na Dr. Coffee Station, o café especial encontra receitas preparadas
-            com cuidado e um ambiente que convida a aproveitar sem pressa. É essa
-            combinação que queremos colocar em cada visita.
-          </p>
-          <p>
-            Estamos no Alpha Center, em Resende, construindo uma experiência
-            próxima, saborosa e com personalidade própria.
+            O que começou como um sonho cresceu com estudo, prática e muita xícara
+            servida. Ampliamos nosso conhecimento, abrimos uma loja maior e, hoje,
+            sob o comando de Victor, seguimos com o mesmo propósito do primeiro dia:
+            educar e criar experiências que aproximam as pessoas do universo do
+            café especial.
           </p>
         </div>
       </section>
 
       <section className="about-values" aria-labelledby="valores-title">
         <div className="about-values__intro">
-          <p className="eyebrow">O QUE NOS MOVE</p>
-          <h2 id="valores-title">O essencial está nos detalhes.</h2>
+          <h2 id="valores-title" style={{ maxWidth: "none", whiteSpace: "nowrap", fontSize: "clamp(34px, 3.6vw, 56px)" }}>
+            O essencial está nos detalhes.
+          </h2>
         </div>
         <div className="about-values__grid">
           {values.map((value) => (
             <article key={value.number}>
-              <span>{value.number}</span>
               <h3>{value.title}</h3>
               <p>{value.description}</p>
             </article>
@@ -134,7 +131,7 @@ export default function SobrePage() {
       <section className="about-visual">
         <div className="about-visual__image">
           <Image
-            src="/images/institucional/dr-coffee-facade.png"
+            src="/images/sobre-fachada.png"
             alt="Fachada da Dr. Coffee Station no Alpha Center"
             fill
             sizes="(max-width: 850px) 100vw, 58vw"

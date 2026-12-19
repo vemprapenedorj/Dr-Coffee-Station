@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             name: siteConfig.name,
             logo: {
               "@type": "ImageObject",
-              url: `${siteConfig.url}/images/brand/dr-coffee-logo-transparent.png`,
+              url: `${siteConfig.url}/images/marca-logo-transparente.png`,
             },
           },
         }}

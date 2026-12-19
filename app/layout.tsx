@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/home/dr-coffee-hero.png",
+        url: "/images/home-hero.png",
         width: 1536,
         height: 1024,
         alt: "Café especial preparado na Dr. Coffee Station",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dr. Coffee Station | Café especial em Resende",
     description: siteConfig.description,
-    images: ["/images/home/dr-coffee-hero.png"],
+    images: ["/images/home-hero.png"],
   },
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
@@ -87,8 +87,8 @@ export default function RootLayout({
             name: siteConfig.name,
             description: siteConfig.description,
             url: siteConfig.url,
-            image: `${siteConfig.url}/images/home/dr-coffee-hero.png`,
-            logo: `${siteConfig.url}/images/brand/dr-coffee-logo-transparent.png`,
+            image: `${siteConfig.url}/images/home-hero.png`,
+            logo: `${siteConfig.url}/images/marca-logo-transparente.png`,
             menu: `${siteConfig.url}/cardapio`,
             telephone: siteConfig.whatsapp.phone,
             hasMap: siteConfig.mapsUrl,

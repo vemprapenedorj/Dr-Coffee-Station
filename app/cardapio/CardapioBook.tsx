@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -116,7 +116,7 @@ function PaperPage({ page, number }: { page: BookPage; number: number }) {
   return <article className={`book-page book-${page.type} ${page.dense ? "book-dense" : ""} ${page.photoAtBottom ? "book-page-bottom-photo" : ""}`} aria-label={`Página ${number}: ${(page.title ?? page.eyebrow).replace("\n", " ")}`}>
     <div className="paper-grain" aria-hidden="true" />
     <p className="book-eyebrow">{page.eyebrow}</p>
-    {page.type === "cover" && <span className="book-cover-logo"><Image src="/images/brand/dr-coffee-logo-transparent.png" alt="Dr. Coffee" width={490} height={272} /></span>}
+    {page.type === "cover" && <span className="book-cover-logo"><Image src="/images/marca-logo-transparente.png" alt="Dr. Coffee" width={490} height={272} /></span>}
     {page.title && <h2>{page.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h2>}
     {page.copy && <p className="book-copy">{page.copy}</p>}
     {page.photo && !page.photoAtBottom && <div className={`book-photo book-photo-${page.photo}`} role="img" aria-label="Café especial da Dr. Coffee Station" />}
@@ -127,7 +127,7 @@ function PaperPage({ page, number }: { page: BookPage; number: number }) {
     {page.type === "specials" && <span className="special-stamp">feito<br />com calma</span>}
     {page.type === "closing" && <div className="qr-placeholder" aria-label="Espaço reservado para QR Code"><span>QR</span><small>em breve</small></div>}
     <span className="page-number">{number}</span>
-    {number > 1 && <Image className="book-footer-logo" src="/images/brand/dr-coffee-cup-logo-transparent.png" alt="" aria-hidden="true" width={62} height={62} />}
+    {number > 1 && <Image className="book-footer-logo" src="/images/marca-xicara-transparente.png" alt="" aria-hidden="true" width={62} height={62} />}
   </article>;
 }
 

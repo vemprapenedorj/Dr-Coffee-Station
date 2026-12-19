@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 type BrandProps = {
   compact?: boolean;
@@ -9,7 +9,7 @@ export function Brand({ compact = false }: BrandProps) {
     <span className={`brand-lockup${compact ? " brand-lockup--compact" : ""}`}>
       <Image
         className="brand-art"
-        src="/images/brand/dr-coffee-logo-transparent.png"
+        src="/images/marca-logo-transparente.png"
         alt="Dr. Coffee — Especializado no seu café"
         width={490}
         height={272}

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       "Cafeteria no Alpha Center, em Resende, com cafés especiais, cappuccinos, bebidas geladas, sanduíches, doces e opções para o café da manhã.",
     images: [
       {
-        url: "/images/home/dr-coffee-hero.png",
+        url: "/images/home-hero.png",
         width: 1536,
         height: 1024,
         alt: "Café especial preparado na Dr. Coffee Station",
@@ -30,23 +30,45 @@ export const metadata: Metadata = {
     title: "Dr. Coffee Station | Café especial em Resende",
     description:
       "Cafeteria no Alpha Center, em Resende, com cafés especiais e boas pausas.",
-    images: ["/images/home/dr-coffee-hero.png"],
+    images: ["/images/home-hero.png"],
   },
 };
 
 const highlights = [
   {
-    icon: "◌",
+    icon: (
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="9" cy="12" rx="4.2" ry="6.5" transform="rotate(-25 9 12)" />
+        <path d="M7.8 6.8c1.2 2.2 1.2 5 0 7.4s-1.2 3.1 0 3.1" transform="rotate(-25 9 12)" />
+        <ellipse cx="15.8" cy="13" rx="3.8" ry="5.8" transform="rotate(28 15.8 13)" />
+        <path d="M15.8 8.2c-1 1.9-1 4.3 0 6.4" transform="rotate(28 15.8 13)" />
+      </svg>
+    ),
     title: "Grãos especiais",
     text: "Cafés escolhidos para uma xícara memorável.",
   },
   {
-    icon: "⌇",
+    icon: (
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="translate(0.8, 0.5)">
+          <path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5Z" />
+          <path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2" />
+          <path d="M3 20h14" />
+          <path d="M8 6.5c0-1 .8-1.5.8-2.5" />
+          <path d="M12 6.5c0-1 .8-1.5.8-2.5" />
+        </g>
+      </svg>
+    ),
     title: "Preparo cuidadoso",
     text: "Tempo, técnica e atenção em cada pedido.",
   },
   {
-    icon: "✦",
+    icon: (
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </svg>
+    ),
     title: "Pausa e encontro",
     text: "Um ambiente feito para aproveitar sem pressa.",
   },
@@ -56,33 +78,34 @@ const productHighlights = [
   {
     title: "Cafés",
     description: "Espresso, filtrados e receitas preparadas com bons grãos.",
-    image: "/images/brand/dr-coffee-cup-logo.png",
-    imageAlt: "Xícara da Dr. Coffee Station",
+    image: "/images/cardapio-cafe-especial.jpg",
+    imageAlt: "Café especial Dr. Coffee sendo servido na taça",
     className: "product-card--coffee",
   },
   {
     title: "Cappuccinos",
     description: "Clássicos cremosos e combinações especiais da casa.",
-    image: "/images/cardapio/dr-coffee-cappuccino-real.png",
+    image: "/images/cardapio-cappuccino.png",
     imageAlt: "Cappuccino cremoso da Dr. Coffee Station",
   },
   {
     title: "Bebidas geladas",
     description: "Cafés refrescantes para aproveitar os dias mais quentes.",
-    image: "/images/cardapio/dr-coffee-iced-real.png",
+    image: "/images/cardapio-gelado.png",
     imageAlt: "Café gelado servido na Dr. Coffee Station",
   },
   {
     title: "Sanduíches",
     description: "Pães artesanais e combinações para uma pausa mais saborosa.",
-    image: "/images/cardapio/dr-coffee-sandwich.png",
+    image: "/images/cardapio-sanduiche.png",
     imageAlt: "Sanduíche artesanal da Dr. Coffee Station",
   },
   {
     title: "Doces",
     description: "Bolos e sobremesas para acompanhar o café.",
-    image: "/images/cardapio/dr-coffee-breakfast.jpg",
-    imageAlt: "Café da manhã com bolo e café na Dr. Coffee Station",
+    image: "/images/galeria-01.jpeg",
+    imageAlt: "Doces e acompanhamentos da Dr. Coffee Station",
+    className: "product-card--sweets",
   },
 ];
 
@@ -116,8 +139,8 @@ export default function Home() {
         <div className="hero-image-wrap">
           <Image
             className="hero-image"
-            src="/images/home/dr-coffee-hero.png"
-            alt="Cappuccino com latte art preparado na Dr. Coffee Station"
+            src="/images/home-hero.png"
+            alt="Cappuccino artesanal preparado na Dr. Coffee Station"
             width={1200}
             height={1200}
             sizes="(max-width: 850px) calc(100vw - 40px), 54vw"
@@ -171,7 +194,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="product-grid">
-          {productHighlights.map((product, index) => (
+          {productHighlights.map((product) => (
             <article
               className={`product-card ${product.className ?? ""}`}
               key={product.title}
@@ -184,7 +207,6 @@ export default function Home() {
                   height={760}
                   sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 980px) 50vw, 33vw"
                 />
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <div className="product-card__copy">
                 <h3>{product.title}</h3>
@@ -198,7 +220,7 @@ export default function Home() {
       <section className="menu-feature">
         <div className="menu-feature__image">
           <Image
-            src="/images/cardapio/dr-coffee-menu-cover.png"
+            src="/images/cardapio-capa.png"
             alt="Capa do cardápio digital da Dr. Coffee Station"
             width={1000}
             height={1200}
@@ -243,7 +265,7 @@ export default function Home() {
         <div className="experience-gallery">
           <div className="experience-gallery__main">
             <Image
-              src="/images/institucional/dr-coffee-facade.png"
+              src="/images/sobre-fachada.png"
               alt="Fachada da Dr. Coffee Station no Alpha Center, em Resende"
               width={1200}
               height={900}
@@ -252,8 +274,8 @@ export default function Home() {
           </div>
           <div className="experience-gallery__detail">
             <Image
-              src="/images/cardapio/dr-coffee-toast.jpg"
-              alt="Toast artesanal servido na Dr. Coffee Station"
+              src="/images/marca-logo-transparente.png"
+              alt="Logo Dr. Coffee Station"
               width={700}
               height={700}
               sizes="(max-width: 620px) 45vw, 22vw"
@@ -262,23 +284,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="location-section">
-        <div className="location-section__map" aria-hidden="true">
-          <span>Resende</span>
-          <i />
-          <strong>Dr.</strong>
-          <p>Alpha Center</p>
+      <section className="location-section" id="localizacao" aria-labelledby="localizacao-title">
+        <div className="location-section__map">
+          <iframe
+            title="Mapa interativo da localização da Dr. Coffee Station no Alpha Center em Resende"
+            src="https://maps.google.com/maps?q=-22.4820086,-44.4671952&hl=pt-BR&z=17&output=embed"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className="location-section__iframe"
+          />
         </div>
         <div className="location-section__copy">
           <p className="eyebrow">CAFÉ ESPECIAL EM RESENDE</p>
-          <h2>Sua pausa favorita no Alpha Center.</h2>
+          <h2 id="localizacao-title">Sua pausa favorita no Alpha Center.</h2>
           <address>
             {siteConfig.address.street}
             <br />
             {siteConfig.address.neighborhood} — {siteConfig.address.city},{" "}
             {siteConfig.address.region}
           </address>
-          <p>Abra a localização oficial no Google Maps e trace sua rota até a cafeteria.</p>
+          <p>Explore o mapa ao lado ou abra a localização oficial no Google Maps para traçar sua rota até a cafeteria.</p>
           <a className="button button-dark" href={siteConfig.mapsUrl} target="_blank" rel="noreferrer">
             Abrir no Google Maps
           </a>
